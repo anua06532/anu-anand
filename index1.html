@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Love 💖</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    body {
+  background: linear-gradient(to right, rgb(216, 171, 87), orange);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  padding: 50px;
+  color: #333;
+}
+
+.container {
+  background-color: rgba(255, 255, 255, 0.85);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 600px;
+  margin: auto;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+  color: orange;
+}
+
+.message {
+  font-size: 1.2rem;
+  margin: 20px 0;
+}
+
+.photo {
+  width: 300px;
+  height: auto;
+  border-radius: 15px;
+  margin: 20px 0;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  background-color: rgb(240, 197, 117);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: orange;
+}
+
+#surprise {
+  margin-top: 20px;
+  font-weight: bold;
+  color: #e63946;
+  font-size: 1.3rem;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Floating heart animation */
+.hearts::before {
+  content: "💖 💗 💕 💓 💞";
+  position: fixed;
+  font-size: 2rem;
+  top: 20px;
+  left: 50%;
+  animation: floatHearts 6s linear infinite;
+  transform: translateX(-50%);
+}
+
+@keyframes floatHearts {
+  0% {
+    top: 100%;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    top: -10%;
+    opacity: 0;
+  }
+}
+.slideshow-img {
+  width: 90%;
+  max-width: 500px;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: all 0.5s ease-in-out;
+}
+
+#caption {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #e63946;
+  font-size: 1.1rem;
+}
+
+</style>
+<body>
+  <div class="container">
+    <h1>To My lovely muddu💑</h1>
+    <p class="message">
+
+        my love❤️❤️<br>
+
+      You are my sunshine, my support, my everything. This little surprise is just a small token of my love for you. 💖<br>
+
+I don’t know how to explain this emptiness I feel without you beside me. Every little thing reminds me of you—your smile, your voice, your gentle touch. Even in a crowded room, my heart searches for you.
+
+I miss you more than words can say. It's not just the big moments we shared, but the small ones—the quiet laughs, the random talks, the feeling of your arms around me. Life feels a little incomplete without you near.
+
+I’m counting down the moments until I can hold you again. Until then, know that you're always in my thoughts, wrapped in my prayers, and held tightly in my heart.<br><br>
+
+With all my love,<br>
+Your forever girl ❤️
+    </p>
+
+   <div class="container">
+    <h1>Our Beautiful Journey Together 💑</h1>
+    <p class="message">Every picture is a memory of our love 💖</p>
+
+    <!-- Slideshow container -->
+    <div class="slideshow">
+      <img id="slideshow-img" class="slideshow-img" src="/DSC_2147.JPG" alt="Memory"/> 
+    </div>
+  </div>
+      <button onclick="showSurprise()">Click for a Surprise 🎁</button>
+    <p id="surprise" class="hidden">I love you more every single day! ❤️</p>  
+  </div>
+
+  <p id="caption">
+  </p>
+
+  <div class="hearts"></div>
+
+   <script>
+    function showSurprise() {
+      document.getElementById("surprise").classList.remove("hidden");
+    }
+ 
+   const images = [
+  { src: '/DSC_2147.JPG', caption: 'Our first official meet 💕' },
+  { src: '/dev_Kondagattu.png', caption: 'Our first temple date 💕' },
+  { src: '/.trashed-1756232597-IMG-20250406-WA0043.jpg', caption: 'first birthday celebration' },
+  { src: '/.trashed-1756232597-IMG-20250427-WA0005.jpg', caption: 'met for the unfortunate leg pain😊' },
+  { src: '/.trashed-1756232597-IMG-20250509-WA0011.jpg', caption: 'at marriage 🌊' },
+  { src: '/IMG-20250629-WA0056.jpg', caption: 'that ride 💑' }
+];
+
+    let index = 0;
+    const imgElement = document.getElementById("slideshow-img");
+    const captionElement = document.getElementById("caption");
+
+    setInterval(() => {
+      index = (index + 1) % images.length;
+      imgElement.src = images[index].src;
+      captionElement.textContent = images[index].caption;
+    }, 3000); // change image every 3 seconds
+  </script>
+  </script>
+</body>
+</html>
